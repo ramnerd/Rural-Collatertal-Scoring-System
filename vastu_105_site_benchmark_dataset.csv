@@ -1,0 +1,106 @@
+﻿site_id,site_name,stated_state_or_country,latitude,longitude,profile,site_group,site_type,expected_location_gate_pass,expected_score_min,expected_score_max,expected_score_band,rationale
+NEG-01,Arabian Sea Open Water,Ocean,15.0,70.0,town,Negative control,Out-of-scope / negative control,False,,,Reject,Open ocean outside India
+NEG-02,Bay of Bengal Open Water,Ocean,14.5,84.0,town,Negative control,Out-of-scope / negative control,False,,,Reject,Open ocean outside India
+NEG-03,Indian Ocean South,Ocean,4.0,75.0,town,Negative control,Out-of-scope / negative control,False,,,Reject,Open ocean south of India
+NEG-04,Kathmandu,Nepal,27.7172,85.324,town,Negative control,Out-of-scope / negative control,False,,,Reject,Foreign capital city (Nepal)
+NEG-05,Dhaka,Bangladesh,23.8103,90.4125,town,Negative control,Out-of-scope / negative control,False,,,Reject,Foreign capital city (Bangladesh)
+URB-01,Pune (Shivajinagar),Maharashtra,18.5308,73.8475,town,Tier A,Major urban / district headquarters,True,65,95,65-95,"Major metro, strong connectivity/amenities, Zone III"
+URB-02,Bengaluru (MG Road),Karnataka,12.9756,77.6066,town,Tier A,Major urban / district headquarters,True,65,95,65-95,"Metro HQ, Zone II, Over-Exploited groundwater deduction"
+URB-03,Nagpur (Sitabuldi),Maharashtra,21.1458,79.0882,town,Tier A,Major urban / district headquarters,True,70,95,70-95,"Central hub, Zone II, Safe groundwater"
+URB-04,Hyderabad (Abids),Telangana,17.391,78.476,town,Tier A,Major urban / district headquarters,True,65,95,65-95,"Metro HQ, Zone II, Over-Exploited groundwater"
+URB-05,Indore (Rajwada),Madhya Pradesh,22.7196,75.8577,town,Tier A,Major urban / district headquarters,True,65,95,65-95,"Commercial hub, Zone III, Over-Exploited groundwater"
+URB-06,Jaipur (MI Road),Rajasthan,26.9154,75.818,town,Tier A,Major urban / district headquarters,True,65,95,65-95,"State capital, Zone II, Over-Exploited groundwater"
+URB-07,Lucknow (Hazratganj),Uttar Pradesh,26.8467,80.9462,town,Tier A,Major urban / district headquarters,True,65,92,65-92,"State capital, Zone III, Critical groundwater"
+URB-08,Chennai (T Nagar),Tamil Nadu,13.0418,80.2341,town,Tier A,Major urban / district headquarters,True,60,90,60-90,"Coastal metro, Very High cyclone, Over-Exploited groundwater"
+URB-09,Mumbai (Dadar),Maharashtra,19.0178,72.8478,town,Tier A,Major urban / district headquarters,True,65,92,65-92,"Coastal metro, Zone III, Moderate cyclone"
+URB-10,Ahmedabad (Navrangpura),Gujarat,23.0365,72.5611,town,Tier A,Major urban / district headquarters,True,65,92,65-92,"Major city, Zone III, Critical groundwater"
+URB-11,Kochi (Ernakulam),Kerala,9.9816,76.2999,town,Tier A,Major urban / district headquarters,True,65,92,65-92,"Coastal city, Zone III, Safe groundwater"
+URB-12,Nashik (CBS),Maharashtra,19.9975,73.7898,town,Tier A,Major urban / district headquarters,True,68,95,68-95,"Tier-2 city, Zone III, Semi-Critical groundwater"
+URB-13,Patna (Gandhi Maidan),Bihar,25.6194,85.1413,town,Tier A,Major urban / district headquarters,True,60,88,60-88,"State capital, Zone IV seismic deduction"
+URB-14,Guwahati (Pan Bazaar),Assam,26.1858,91.745,town,Tier A,Major urban / district headquarters,True,58,88,58-88,"Northeast hub, Zone V seismic deduction"
+URB-15,New Delhi (Connaught Place),Delhi,28.6315,77.2167,town,Tier A,Major urban / district headquarters,True,60,88,60-88,"National capital, Zone IV, Over-Exploited groundwater"
+URB-16,Coimbatore (Gandhipuram),Tamil Nadu,11.0168,76.9558,town,Tier A,Major urban / district headquarters,True,68,95,68-95,"Industrial/textile hub, strong amenities"
+URB-17,Mysuru (Sayyaji Rao Rd),Karnataka,12.3052,76.6552,town,Tier A,Major urban / district headquarters,True,68,95,68-95,"Tier-2 city, Zone II, good connectivity"
+URB-18,Visakhapatnam (Dwaraka Nagar),Andhra Pradesh,17.7289,83.3069,town,Tier A,Major urban / district headquarters,True,62,92,62-92,"Coastal port city, cyclone exposure"
+URB-19,Bhubaneswar (Master Canteen),Odisha,20.2689,85.8435,town,Tier A,Major urban / district headquarters,True,65,92,65-92,"State capital, coastal cyclone belt"
+URB-20,Vadodara (Alkapuri),Gujarat,22.3106,73.1731,town,Tier A,Major urban / district headquarters,True,68,95,68-95,"Tier-2 city, strong rail/highway access"
+URB-21,Surat (Athwa),Gujarat,21.186,72.8081,town,Tier A,Major urban / district headquarters,True,65,92,65-92,"Coastal industrial city, Zone III"
+URB-22,Chandigarh (Sector 17),Chandigarh,30.74,76.78,town,Tier A,Major urban / district headquarters,True,65,92,65-92,"Planned city, Zone IV seismic"
+URB-23,Bhopal (MP Nagar),Madhya Pradesh,23.2332,77.4343,town,Tier A,Major urban / district headquarters,True,68,95,68-95,"State capital, Zone II"
+URB-24,Raipur (Civil Lines),Chhattisgarh,21.24,81.64,town,Tier A,Major urban / district headquarters,True,68,95,68-95,"State capital, Zone II"
+URB-25,Ranchi (Main Road),Jharkhand,23.36,85.33,town,Tier A,Major urban / district headquarters,True,65,92,65-92,"State capital, Zone III"
+URB-26,Thiruvananthapuram (Statue),Kerala,8.4945,76.9492,town,Tier A,Major urban / district headquarters,True,65,92,65-92,"Coastal state capital, Zone III"
+URB-27,Madurai (Periyar),Tamil Nadu,9.9195,78.1193,town,Tier A,Major urban / district headquarters,True,68,95,68-95,"Regional hub, Zone II"
+URB-28,Vijayawada (Benz Circle),Andhra Pradesh,16.4997,80.656,town,Tier A,Major urban / district headquarters,True,65,92,65-92,"Transit hub, Zone III/coastal"
+URB-29,Kanpur (Civil Lines),Uttar Pradesh,26.4725,80.349,town,Tier A,Major urban / district headquarters,True,65,92,65-92,"Industrial city, Zone III"
+URB-30,Varanasi (Godowlia),Uttar Pradesh,25.3109,83.008,town,Tier A,Major urban / district headquarters,True,65,92,65-92,"Major city, Zone III"
+TWN-01,Kallakurichi Town,Tamil Nadu,11.7384,78.9639,town,Tier B,Small town / tehsil headquarters,True,58,88,58-88,"District HQ town, Zone II, Semi-Critical"
+TWN-02,Srikakulam Town,Andhra Pradesh,18.2949,83.8938,town,Tier B,Small town / tehsil headquarters,True,60,88,60-88,"Coastal district HQ, Very High cyclone"
+TWN-03,Puri Town,Odisha,19.8135,85.8312,town,Tier B,Small town / tehsil headquarters,True,55,85,55-85,"Coastal town, Very High cyclone"
+TWN-04,Bhuj Town,Gujarat,23.242,69.6669,town,Tier B,Small town / tehsil headquarters,True,50,82,50-82,Zone V seismic + Very High cyclone
+TWN-05,Wardha Town,Maharashtra,20.7453,78.6022,town,Tier B,Small town / tehsil headquarters,True,62,90,62-90,"Inland district town, Zone II"
+TWN-06,Satara Town,Maharashtra,17.6805,74.0183,town,Tier B,Small town / tehsil headquarters,True,60,88,60-88,"District town on NH-48, Zone III"
+TWN-07,Tumakuru Town,Karnataka,13.3379,77.1173,town,Tier B,Small town / tehsil headquarters,True,62,90,62-90,District town near Bengaluru corridor
+TWN-08,Mandya Town,Karnataka,12.5218,76.8951,town,Tier B,Small town / tehsil headquarters,True,62,90,62-90,Agri-town on Mysuru-Bengaluru highway
+TWN-09,Anand Town,Gujarat,22.5645,72.9289,town,Tier B,Small town / tehsil headquarters,True,62,90,62-90,Dairy/education town on NH-48
+TWN-10,Sikar Town,Rajasthan,27.6094,75.1399,town,Tier B,Small town / tehsil headquarters,True,60,88,60-88,"Shekhawati town, Zone II"
+TWN-11,Alwar Town,Rajasthan,27.553,76.6346,town,Tier B,Small town / tehsil headquarters,True,60,88,60-88,"NCR-adjacent town, Zone III"
+TWN-12,Darbhanga Town,Bihar,26.1542,85.8918,town,Tier B,Small town / tehsil headquarters,True,52,85,52-85,"North Bihar town, Zone IV/V flood/seismic"
+TWN-13,Muzaffarpur Town,Bihar,26.1209,85.3647,town,Tier B,Small town / tehsil headquarters,True,55,85,55-85,"North Bihar town, Zone IV"
+TWN-14,Gaya Town,Bihar,24.7914,85.0002,town,Tier B,Small town / tehsil headquarters,True,60,88,60-88,"South Bihar town, Zone III"
+TWN-15,Ujjain Town,Madhya Pradesh,23.1765,75.7885,town,Tier B,Small town / tehsil headquarters,True,62,90,62-90,"Malwa town, Zone II"
+TWN-16,Dewas Town,Madhya Pradesh,22.9676,76.0534,town,Tier B,Small town / tehsil headquarters,True,62,90,62-90,Industrial town near Indore
+TWN-17,Bilaspur Town,Chhattisgarh,22.0797,82.1409,town,Tier B,Small town / tehsil headquarters,True,62,90,62-90,"Railway division HQ, Zone II"
+TWN-18,Durg Town,Chhattisgarh,21.1904,81.2849,town,Tier B,Small town / tehsil headquarters,True,62,90,62-90,"Steel belt town, Zone II"
+TWN-19,Hazaribagh Town,Jharkhand,23.9925,85.3637,town,Tier B,Small town / tehsil headquarters,True,58,88,58-88,"Plateau town, Zone III"
+TWN-20,Cuttack Town,Odisha,20.4625,85.883,town,Tier B,Small town / tehsil headquarters,True,58,88,58-88,"Delta town, cyclone/flood exposure"
+TWN-21,Sambalpur Town,Odisha,21.4669,83.9812,town,Tier B,Small town / tehsil headquarters,True,60,88,60-88,"Western Odisha town, Zone III"
+TWN-22,Nizamabad Town,Telangana,18.6725,78.0941,town,Tier B,Small town / tehsil headquarters,True,62,90,62-90,"North Telangana town, Zone II"
+TWN-23,Warangal Town,Telangana,17.9689,79.5941,town,Tier B,Small town / tehsil headquarters,True,62,90,62-90,"Major Telangana town, Zone II"
+TWN-24,Guntur Town,Andhra Pradesh,16.3067,80.4365,town,Tier B,Small town / tehsil headquarters,True,60,88,60-88,"Coastal-belt town, Zone III"
+TWN-25,Tirupati Town,Andhra Pradesh,13.6288,79.4192,town,Tier B,Small town / tehsil headquarters,True,62,90,62-90,"Temple & transit hub, Zone II"
+TWN-26,Salem Town,Tamil Nadu,11.6643,78.146,town,Tier B,Small town / tehsil headquarters,True,62,90,62-90,"Inland industrial town, Zone II"
+TWN-27,Erode Town,Tamil Nadu,11.341,77.7172,town,Tier B,Small town / tehsil headquarters,True,62,90,62-90,"Textile/agri town, Zone II"
+TWN-28,Thrissur Town,Kerala,10.5276,76.2144,town,Tier B,Small town / tehsil headquarters,True,60,88,60-88,"Central Kerala town, Zone III"
+TWN-29,Palakkad Town,Kerala,10.7867,76.6548,town,Tier B,Small town / tehsil headquarters,True,60,88,60-88,"Gap town, Zone III"
+TWN-30,Jalandhar Town,Punjab,31.326,75.5762,town,Tier B,Small town / tehsil headquarters,True,58,86,58-86,"Doaba town, Zone IV seismic"
+TWN-31,Karnal Town,Haryana,29.6857,76.9905,town,Tier B,Small town / tehsil headquarters,True,58,86,58-86,"GT Road town, Zone IV seismic"
+TWN-32,Jhansi Town,Uttar Pradesh,25.4484,78.5685,town,Tier B,Small town / tehsil headquarters,True,62,90,62-90,"Bundelkhand rail hub, Zone II"
+TWN-33,Siliguri Town,West Bengal,26.7271,88.3953,town,Tier B,Small town / tehsil headquarters,True,55,85,55-85,"Foothills transit hub, Zone IV"
+TWN-34,Durgapur Town,West Bengal,23.5204,87.3119,town,Tier B,Small town / tehsil headquarters,True,60,88,60-88,"Industrial town, Zone III"
+TWN-35,Jorhat Town,Assam,26.7509,94.2037,town,Tier B,Small town / tehsil headquarters,True,52,82,52-82,"Upper Assam town, Zone V seismic"
+PER-01,Hinjewadi (Pune Peri-Urban),Maharashtra,18.5913,73.7389,peri_urban,Tier C,Peri-urban corridor,True,62,92,62-92,"IT/residential fringe, Zone III"
+PER-02,Chakan (Pune Industrial Fringe),Maharashtra,18.7606,73.8636,peri_urban,Tier C,Peri-urban corridor,True,58,90,58-90,"Auto corridor fringe, industrial proximity"
+PER-03,Hoskote (Bengaluru East),Karnataka,13.0707,77.7981,peri_urban,Tier C,Peri-urban corridor,True,62,92,62-92,Highway corridor fringe
+PER-04,Shamshabad (Hyderabad South),Telangana,17.2543,78.4265,peri_urban,Tier C,Peri-urban corridor,True,62,92,62-92,Airport corridor peri-urban
+PER-05,Sriperumbudur (Chennai West),Tamil Nadu,12.9675,79.9419,peri_urban,Tier C,Peri-urban corridor,True,60,90,60-90,NH-48 industrial corridor
+PER-06,Sanand (Ahmedabad West),Gujarat,22.9922,72.3815,peri_urban,Tier C,Peri-urban corridor,True,60,90,60-90,"Industrial fringe, Zone III"
+PER-07,Bagru (Jaipur West),Rajasthan,26.814,75.546,peri_urban,Tier C,Peri-urban corridor,True,60,90,60-90,NH-48 peri-urban town
+PER-08,Bhiwadi (NCR Fringe),Rajasthan,28.2096,76.8606,peri_urban,Tier C,Peri-urban corridor,True,55,88,55-88,"Industrial fringe, Zone IV"
+PER-09,Rajarhat / New Town Fringe,West Bengal,22.62,88.49,peri_urban,Tier C,Peri-urban corridor,True,58,88,58-88,"Kolkata peri-urban, coastal/wetland"
+PER-10,Pithampur (Indore Fringe),Madhya Pradesh,22.6075,75.696,peri_urban,Tier C,Peri-urban corridor,True,58,90,58-90,Industrial peri-urban
+PER-11,Srikakulam Rural Fringe,Andhra Pradesh,18.34,83.93,peri_urban,Tier C,Peri-urban corridor,True,55,88,55-88,Coastal peri-urban
+PER-12,Alipore South 24 Parganas Fringe,West Bengal,22.41,88.36,peri_urban,Tier C,Peri-urban corridor,True,55,86,55-86,"South Kolkata fringe, cyclone belt"
+PER-13,Mohali / Kharar Fringe,Punjab,30.7463,76.6469,peri_urban,Tier C,Peri-urban corridor,True,58,88,58-88,"Chandigarh fringe, Zone IV"
+PER-14,Bihta (Patna West),Bihar,25.5586,84.8726,peri_urban,Tier C,Peri-urban corridor,True,55,86,55-86,"Patna peri-urban, Zone IV"
+PER-15,Kakkanad (Kochi Fringe),Kerala,10.0159,76.3419,peri_urban,Tier C,Peri-urban corridor,True,60,90,60-90,"Kochi IT fringe, Zone III"
+VIL-01,Narasannapeta (Srikakulam),Andhra Pradesh,18.415,84.045,village,Tier D,Rural village / high-hazard location,True,60,92,60-92,Well-connected coastal village near NH-16
+VIL-02,Ralegan Siddhi (Ahmednagar),Maharashtra,18.921,74.462,village,Tier D,Rural village / high-hazard location,True,55,88,55-88,"Rural Maharashtra village, Zone III"
+VIL-03,Hiware Bazar (Ahmednagar),Maharashtra,19.048,74.694,village,Tier D,Rural village / high-hazard location,True,55,88,55-88,Rural watershed village
+VIL-04,Punsari (Sabarkantha),Gujarat,23.626,73.112,village,Tier D,Rural village / high-hazard location,True,55,88,55-88,"Developed Gujarat village, Zone III"
+VIL-05,Piplantri (Rajsamand),Rajasthan,25.039,73.797,village,Tier D,Rural village / high-hazard location,True,55,88,55-88,"Rural Rajasthan village, Zone II"
+VIL-06,Araku Valley Village,Andhra Pradesh,18.3273,82.8775,village,Tier D,Rural village / high-hazard location,True,45,82,45-82,"Hilly tribal belt, remote"
+VIL-07,Dhemaji Floodplain Village,Assam,27.4833,94.5833,village,Tier D,Rural village / high-hazard location,True,35,75,35-75,Brahmaputra flood-prone + Zone V seismic
+VIL-08,Gosaba (Sundarbans),West Bengal,22.1645,88.807,village,Tier D,Rural village / high-hazard location,True,35,75,35-75,"Low-lying delta, Very High cyclone + flood"
+VIL-09,Sam (Jaisalmer Desert),Rajasthan,26.828,70.506,village,Tier D,Rural village / high-hazard location,True,40,78,40-78,Remote desert village near border
+VIL-10,Gadchiroli Forest Village,Maharashtra,20.1849,80.0056,village,Tier D,Rural village / high-hazard location,True,45,82,45-82,"Remote forest district, long drive to metro"
+VIL-11,Bastar (Jagdalpur Rural),Chhattisgarh,19.0748,81.9535,village,Tier D,Rural village / high-hazard location,True,45,82,45-82,Tribal plateau belt
+VIL-12,Kalahandi (Bhawanipatna Rural),Odisha,19.907,83.165,village,Tier D,Rural village / high-hazard location,True,45,82,45-82,Rural western Odisha
+VIL-13,Mawlynnong (East Khasi Hills),Meghalaya,25.2019,91.9158,village,Tier D,Rural village / high-hazard location,True,40,78,40-78,"Hilly border village, Zone V seismic"
+VIL-14,Dhordo (Kachchh Rann Edge),Gujarat,23.793,69.514,village,Tier D,Rural village / high-hazard location,True,35,75,35-75,Zone V seismic + border + saline flat
+VIL-15,Kosi Floodplain (Supaul Rural),Bihar,26.124,86.605,village,Tier D,Rural village / high-hazard location,True,38,78,38-78,Flood-prone Kosi basin + Zone IV/V
+VIL-16,Chilika Edge Village (Krushnaprasad),Odisha,19.658,85.225,village,Tier D,Rural village / high-hazard location,True,40,78,40-78,"Coastal lagoon edge, Very High cyclone"
+VIL-17,Thiruvarur Delta Village,Tamil Nadu,10.772,79.636,village,Tier D,Rural village / high-hazard location,True,50,85,50-85,Cauvery delta rural village
+VIL-18,Wayanad Rural (Kalpetta Fringe),Kerala,11.6103,76.0828,village,Tier D,Rural village / high-hazard location,True,48,82,48-82,"Hilly Western Ghats, slope/landslide belt"
+VIL-19,Kargil / Leh Rural (Choglamsar),Ladakh,34.108,77.59,village,Tier D,Rural village / high-hazard location,True,38,78,38-78,"High-altitude remote, Zone IV"
+VIL-20,Barmer Rural (Chohtan),Rajasthan,25.481,71.069,village,Tier D,Rural village / high-hazard location,True,40,78,40-78,Arid border-belt village
