@@ -1,9 +1,6 @@
 [build-system]
 requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
-[tool.setuptools.packages.find]
-where = ["."]
-include = ["area_engine*", "api*"]
 
 [project]
 name = "vastu-area-engine"
@@ -30,3 +27,8 @@ dependencies = [
 testpaths = ["tests"]
 python_files = ["test_*.py"]
 addopts = "-v --tb=short"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["area_engine*", "api*"]
+
