@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vastu | Area Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <style>
+    :root {
+      --ink: #202124;
+      --muted: #5f6368;
+      --line: #dadce0;
+      --surface: #ffffff;
+      --canvas: #f1f3f4;
+      --blue: #1a73e8;
+      --blue-hover: #1765cc;
+      --blue-soft: #e8f0fe;
+      --green: #137333;
+      --green-soft: #e6f4ea;
+      --amber: #b06000;
+      --amber-soft: #feefc3;
+      --red: #b3261e;
+      --red-soft: #fce8e6;
+      --shadow: 0 1px 2px rgba(60,64,67,.3), 0 2px 6px rgba(60,64,67,.15);
+      --shadow-lg: 0 8px 24px rgba(60,64,67,.18), 0 2px 8px rgba(60,64,67,.12);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      color: var(--ink);
+      background: var(--canvas);
+      font-family: "Roboto", "Google Sans", Arial, sans-serif;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .app {
+      height: 100vh;
+      display: grid;
+      grid-template-rows: 64px minmax(0, 1fr);
+    }
+    .topbar {
+      z-index: 1100;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 10px 18px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      width: 346px;
+      min-width: 346px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: #fff;
+      background: linear-gradient(145deg, #4285f4, #1967d2);
+      box-shadow: 0 2px 5px rgba(26,115,232,.28);
+      font-family: "Google Sans", sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+    }
+    .brand-name {
+      display: block;
+      font-family: "Google Sans", sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -.2px;
+    }
+    .brand-sub {
+      display: block;
+      margin-top: 1px;
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+    .header-search {
+      width: min(620px, calc(100vw - 620px));
+      height: 44px;
+      display: flex;
+      align-items: center;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: #f1f3f4;
+      transition: .18s ease;
+    }
+    .header-search:focus-within {
+      background: #fff;
+      border-color: var(--line);
+      box-shadow: var(--shadow);
+    }
+    .search-icon {
+      width: 44px;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 18px;
+    }
+    .header-search input {
+      flex: 1;
+      height: 42px;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 15px;
+    }
+    .header-search button {
+      height: 36px;
+      margin-right: 4px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 6px;
+      color: var(--blue);
+      background: transparent;
+      font-weight: 600;
+    }
+    .header-search button:hover { background: var(--blue-soft); }
+
+    .top-actions {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .provider-status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 11px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      color: var(--green);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .provider-status i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34a853;
+      box-shadow: 0 0 0 3px var(--green-soft);
+    }
+
+    .workspace {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 390px minmax(0, 1fr);
+    }
+    .sidebar {
+      z-index: 1000;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px;
+      background: #fff;
+      border-right: 1px solid var(--line);
+    }
+    .sidebar::-webkit-scrollbar { width: 8px; }
+    .sidebar::-webkit-scrollbar-thumb { background: #d8dade; border: 2px solid #fff; border-radius: 8px; }
+
+    .control-card,
+    .result-card,
+    .feature-card,
+    .insight-card,
+    .empty-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .control-card {
+      margin-bottom: 10px;
+      padding: 14px;
+      box-shadow: 0 1px 3px rgba(60,64,67,.08);
+    }
+    .section-label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .55px;
+      text-transform: uppercase;
+    }
+    .coordinate-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .field {
+      position: relative;
+      height: 48px;
+      border: 1px solid #c4c7c5;
+      border-radius: 8px;
+      background: #fff;
+    }
+    .field:focus-within {
+      border: 2px solid var(--blue);
+      box-shadow: 0 0 0 2px rgba(26,115,232,.12);
+    }
+    .field label {
+      position: absolute;
+      top: 6px;
+      left: 10px;
+      color: var(--muted);
+      font-size: 10.5px;
+    }
+    .field input {
+      width: 100%;
+      height: 46px;
+      padding: 18px 10px 4px;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .profile-control {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin: 10px 0;
+      padding: 3px;
+      border-radius: 8px;
+      background: #f1f3f4;
+    }
+    .profile-control button {
+      height: 38px;
+      border: 0;
+      border-radius: 6px;
+      color: var(--muted);
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .profile-control button.active {
+      color: var(--blue);
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(60,64,67,.24);
+    }
+    .district-field { margin-top: 10px; }
+    .preset-row {
+      display: flex;
+      gap: 6px;
+      margin: 10px 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .preset-row::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto;
+      height: 32px;
+      padding: 0 11px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      color: #3c4043;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .chip:hover { border-color: #aeb4ba; background: #f8f9fa; }
+    .chip.reject { color: var(--red); }
+    .evaluate-btn {
+      width: 100%;
+      height: 44px;
+      border: 0;
+      border-radius: 22px;
+      color: #fff;
+      background: var(--blue);
+      box-shadow: 0 1px 2px rgba(26,115,232,.32);
+      font-family: "Google Sans", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .evaluate-btn:hover { background: var(--blue-hover); box-shadow: 0 2px 5px rgba(26,115,232,.30); }
+    .evaluate-btn:disabled { opacity: .62; cursor: wait; }
+
+    #output { min-height: 40px; }
+    .empty-card {
+      padding: 18px;
+      border-style: dashed;
+      color: var(--muted);
+    }
+    .empty-card h3 {
+      margin: 0 0 6px;
+      color: var(--ink);
+      font-family: "Google Sans", sans-serif;
+      font-size: 16px;
+    }
+    .empty-card p { margin: 0; line-height: 1.45; font-size: 13px; }
+    .source-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+    .source-chips span {
+      padding: 5px 8px;
+      border-radius: 12px;
+      color: #3c4043;
+      background: #f1f3f4;
+      font-size: 11px;
+    }
+
+    .result-card {
+      overflow: hidden;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+    .result-hero {
+      display: grid;
+      grid-template-columns: 78px minmax(0, 1fr);
+      gap: 12px;
+      padding: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .score-ring {
+      width: 78px;
+      height: 78px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    .score-ring svg { position:absolute; inset:0; transform: rotate(-90deg); }
+    .score-ring strong {
+      position: relative;
+      font-family: "Google Sans", sans-serif;
+      font-size: 23px;
+    }
+    .place-name {
+      margin: 3px 0 2px;
+      font-family: "Google Sans", sans-serif;
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+    .place-meta { color: var(--muted); font-size: 12.5px; }
+    .status-row { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+    .badge {
+      display:inline-flex;
+      align-items:center;
+      height:24px;
+      padding:0 9px;
+      border-radius:12px;
+      font-size:11.5px;
+      font-weight:600;
+    }
+    .badge.green { color:var(--green); background:var(--green-soft); }
+    .badge.amber { color:var(--amber); background:var(--amber-soft); }
+    .badge.red { color:var(--red); background:var(--red-soft); }
+    .routing {
+      display:flex;
+      align-items:flex-start;
+      gap:8px;
+      padding:10px 14px;
+      color:#3c4043;
+      background:#f8fafd;
+      border-bottom:1px solid var(--line);
+      font-size:12.5px;
+      line-height:1.4;
+    }
+    .routing-icon {
+      width:20px;height:20px;flex:0 0 auto;
+      display:grid;place-items:center;border-radius:50%;
+      color:var(--blue);background:var(--blue-soft);font-size:12px;
+    }
+    .result-actions {
+      display:flex;align-items:center;justify-content:space-between;
+      height:44px;padding:0 14px;
+    }
+    .profile-label { color:var(--muted); font-size:12px; }
+    .pdf-link {
+      color:var(--blue);text-decoration:none;font-size:12.5px;font-weight:600;
+      border-radius:6px;padding:7px 8px;
+    }
+    .pdf-link:hover { background:var(--blue-soft); }
+
+    .tabs {
+      display:grid;grid-template-columns:repeat(3,1fr);
+      height:48px;padding:4px;margin:10px 0;
+      border:1px solid var(--line);border-radius:10px;background:#f1f3f4;
+    }
+    .tabs button {
+      border:0;border-radius:7px;color:var(--muted);
+      background:transparent;font-size:12.5px;font-weight:600;
+    }
+    .tabs button.active {
+      color:var(--ink);background:#fff;
+      box-shadow:0 1px 3px rgba(60,64,67,.18);
+    }
+    .feature-card { margin-bottom:8px; overflow:hidden; }
+    .feature-card-head {
+      height:44px;display:flex;align-items:center;justify-content:space-between;
+      padding:0 12px;border-bottom:1px solid var(--line);
+      font-family:"Google Sans",sans-serif;font-size:13.5px;font-weight:600;
+    }
+    .feature-card-head span:last-child {
+      color:var(--blue);font-size:11.5px;
+      padding:4px 8px;border-radius:10px;background:var(--blue-soft);
+    }
+    .feature-grid { display:grid;grid-template-columns:1fr 1fr; }
+    .feature-item {
+      min-width:0;padding:10px 11px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+    }
+    .feature-item:nth-child(2n) { border-right:0; }
+    .feature-item:nth-last-child(-n+2) { border-bottom:0; }
+    .feature-name { color:var(--muted);font-size:10.5px;line-height:1.2; }
+    .feature-value {
+      margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+      font-family:"Google Sans",sans-serif;font-size14px;font-weight:600;
+    }
+    .feature-source {
+      margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+      color:#80868b;font-size:10px;
+    }
+    .insight-card { margin-bottom:8px;padding:12px; }
+    .insight-card h3 { margin:0 0 8px;font-family:"Google Sans",sans-serif;font-size13.5px; }
+    .insight-card ul { margin:0;padding-left:18px;color:#3c4043;font-size:12.5px;line-height:1.45; }
+    .insight-card li { margin:5px 0; }
+
+    .map-area { min-width:0; min-height:0; position:relative; background:#e8eaed; }
+    #map, #map3d { position:absolute; inset:0; }
+    #map3d { display:none; }
+    #streetview-pane {
+      display:none;position:absolute;z-index:900;bottom:0;left:0;right:0;height:38%;
+      border-top:1px solid var(--line);background:#fff;box-shadow:0 -4px 18px rgba(60,64,67,.16);
+    }
+    #streetview-frame { width:100%;height:100%;border:0; }
+    .map-tools {
+      position:absolute;z-index:1000;top:12px;left:50%;transform:translateX(-50%);
+      display:flex;padding:4px;border:1px solid rgba(60,64,67,.18);border-radius:8px;
+      background:#fff;box-shadow:var(--shadow);
+    }
+    .map-tools button {
+      height:36px;padding:0 12px;border:0;border-radius:6px;
+      color:#3c4043;background:#fff;font-size12.5px;font-weight:600;
+    }
+    .map-tools button:hover { background:#f1f3f4; }
+    .map-tools button.active { color:var(--blue);background:var(--blue-soft); }
+    .leaflet-control-layers,
+    .leaflet-control-zoom { border:0!important;border-radius:8px!important;box-shadow:var(--shadow)!important; }
+    .leaflet-control-layers { font-family:"Roboto",sans-serif!important; }
+    .leaflet-control-attribution { font-size:10px!important; }
+
+    .loading-card { display:flex;align-items:center;gap:10px;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff; }
+    .spinner { width:18px;height:18px;border:2px solid #dadce0;border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+
+    @media (max-width: 980px) {
+      .brand { width:auto;min-width:auto; }
+      .brand-sub { display:none; }
+      .header-search { width:min(440px,calc(100vw - 500px)); }
+      .provider-status span { display:none; }
+      .workspace { grid-template-columns:350px minmax(0,1fr); }
+    }
+    @media (max-width: 760px) {
+      body { overflow:hidden; }
+      .app { grid-template-rows:56px minmax(0,1fr); }
+      .topbar { height:56px;padding:8px 10px; }
+      .brand-name { font-size:14px; }
+      .brand-mark { width:34px;height:34px;border-radius:10px; }
+      .header-search { position:absolute;z-index:1200;top:62px;left:10px;right:10px;width:auto;height:44px;box-shadow:var(--shadow); }
+      .top-actions { display:none; }
+      .workspace { grid-template-columns:1fr;position:relative; }
+      .sidebar {
+        position:absolute;z-index:1050;left:8px;right:8px;bottom:8px;width:auto;max-height:44vh;
+        border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);
+      }
+      .control-card { margin-bottom:8px; }
+      .map-tools { top:64px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">V</div>
+        <div>
+          <span class="brand-name">Vastu Area Intelligence</span>
+          <span class="brand-sub">Collateral underwriting workspace</span>
+        </div>
+      </div>
+      <div class="header-search">
+        <span class="search-icon">⌕</span>
+        <input id="placeSearch" type="text" placeholder="Search a place in India" onkeydown="if(event.key==='Enter') searchPlace()">
+        <button id="placeSearchBtn" type="button" onclick="searchPlace()">Search</button>
+      </div>
+      <div class="top-actions">
+        <div class="provider-status"><i></i><span>Real data connected</span></div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar">
+        <div class="control-card">
+          <span class="section-label">Location</span>
+          <div class="coordinate-grid">
+            <div class="field"><label for="lat">Latitude</label><input id="lat" type="number" step="0.0001" value="18.4150"></div>
+            <div class="field"><label for="lon">Longitude</label><input id="lon" type="number" step="0.0001" value="84.0450"></div>
+          </div>
+          <div class="profile-control">
+            <button type="button" data-prof="town" onclick="setProfile('town')">Town</button>
+            <button type="button" data-prof="peri_urban" onclick="setProfile('peri_urban')">Peri-urban</button>
+            <button type="button" class="active" data-prof="village" onclick="setProfile('village')">Village</button>
+          </div>
+          <input id="profile" type="hidden" value="village">
+          <div class="field district-field"><label for="district">Stated district (optional)</label><input id="district" type="text" placeholder="e.g. Srikakulam"></div>
+          <div class="preset-row">
+            <button class="chip" type="button" onclick="setLoc(18.4150,84.0450,'village','Srikakulam')">Narasannapeta</button>
+            <button class="chip" type="button" onclick="setLoc(11.7384,78.9639,'town','Kallakurichi')">Kallakurichi</button>
+            <button class="chip" type="button" onclick="setLoc(18.5308,73.8475,'town','Pune')">Pune</button>
+            <button class="chip reject" type="button" onclick="setLoc(15,70,'town','')">Arabian Sea</button>
+            <button class="chip reject" type="button" onclick="setLoc(27.7172,85.3240,'town','')">Kathmandu</button>
+          </div>
+          <button id="evalBtn" class="evaluate-btn" type="button" onclick="runEval()">Evaluate location</button>
+        </div>
+        <div id="output">
+          <div class="empty-card">
+            <h3>Ready to evaluate</h3>
+            <p>Search for a place, select a preset, or choose a point on the map. The report will use sourced, measured evidence only.</p>
+            <div class="source-chips">
+              <span>WorldCover</span><span>Sentinel-2</span><span>WorldPop</span><span>JRC</span><span>Map data</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="map-area">
+        <div id="streetview-pane"><iframe id="streetview-frame" allowfullscreen loading="lazy"></iframe></div>
+        <div class="map-tools">
+          <button id="btn2D" class="active" type="button" onclick="setMapMode('2d')">Map</button>
+          <button id="btn3D" type="button" onclick="setMapMode('3d')">Satellite 3D</button>
+          <button id="streetViewBtn" type="button" onclick="toggleStreetView()">Street view</button>
+        </div>
+        <div id="map"></div>
+        <div id="map3d"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script>
+    const map = L.map('map', { zoomControl:false }).setView([18.4150,84.0450],6);
+    L.control.zoom({position:'bottomright'}).addTo(map);
+    const street = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom:19, attribution:'Tiles © Esri'
+    }).addTo(map);
+    const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom:19, attribution:'Tiles © Esri'
+    });
+    L.control.layers({'Map':street,'Satellite':satellite},null,{position:'bottomleft'}).addTo(map);
+    let marker = L.marker([18.4150,84.0450]).addTo(map);
+    let map3d=null, marker3d=null, is3D=false, isStreetView=false, lastReport=null, activeTab='features';
+
+    function setProfile(profile) {
+      document.getElementById('profile').value=profile;
+      document.querySelectorAll('.profile-control button').forEach(b=>b.classList.toggle('active',b.dataset.prof===profile));
+    }
+    function setLoc(lat,lon,profile,district) {
+      document.getElementById('lat').value=lat;document.getElementById('lon').value=lon;
+      document.getElementById('district').value=district||'';setProfile(profile);
+      marker.setLatLng([lat,lon]);map.setView([lat,lon],11);
+      sync3D(lat,lon,12);updateStreetView(lat,lon);
+    }
+    async function searchPlace() {
+      const input=document.getElementById('placeSearch');
+      const button=document.getElementById('placeSearchBtn');
+      const q=input.value.trim();
+      if(!q) {
+        input.focus();
+        input.placeholder="Enter a place name";
+        return;
+      }
+
+      button.disabled=true;
+      button.textContent="Searching";
+      input.setAttribute("aria-busy","true");
+
+      let match=null;
+      try {
+        const response=await fetch(`/api/v1/geocode?q=${encodeURIComponent(q)}`);
+        if(response.ok) {
+          match=await response.json();
+          setLoc(match.lat.toFixed(5),match.lon.toFixed(5),document.getElementById('profile').value,'');
+          input.value=match.display_name||q;
+          input.placeholder="Search a place in India";
+        } else if(response.status===404) {
+          input.value="";
+          input.placeholder=`No result found for "${q}"`;
+          input.focus();
+        } else {
+          input.placeholder="Search unavailable; try coordinates";
+          input.value="";
+          input.focus();
+        }
+
+        if(match && match.lat && match.lon) {
+          input.value="";
+          input.placeholder="Search a place in India";
+        }
+      } catch(error) {
+        console.error("Place search failed",error);
+        input.placeholder="Search unavailable; try coordinates";
+        input.focus();
+      } finally {
+        button.disabled=false;
+        button.textContent="Search";
+        input.removeAttribute("aria-busy");
+      }
+    }
+    function sync3D(lat,lon,zoom) {
+      if(!map3d)return;
+      map3d.flyTo({center:[lon,lat],zoom:zoom||13,pitch:60,bearing:-20});
+      if(marker3d)marker3d.setLngLat([lon,lat]);
+    }
+    function setMapMode(mode) {
+      is3D=mode==='3d';
+      document.getElementById('btn2D').classList.toggle('active',!is3D);
+      document.getElementById('btn3D').classList.toggle('active',is3D);
+      const lat=parseFloat(document.getElementById('lat').value)||18.415,lon=parseFloat(document.getElementById('lon').value)||84.045;
+      if(is3D) {
+        document.getElementById('map').style.display='none';document.getElementById('map3d').style.display='block';
+        if(!map3d) {
+          map3d=new maplibregl.Map({
+            container:'map3d',center:[lon,lat],zoom:13,pitch:60,bearing:-20,
+            style:{version:8,sources:{
+              sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256},
+              dem:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256}
+            },layers:[{id:'satellite',type:'raster',source:'sat'}],terrain:{source:'dem',exaggeration:1.4}}
+          });
+          // MapLibre navigation controls are omitted in embedded views because the
+          // host permissions policy can disable their DOM sensors.
+          marker3d=new maplibregl.Marker({color:'#1a73e8'}).setLngLat([lon,lat]).addTo(map3d);
+          map3d.on('click',e=>setPoint(e.lngLat.lat,e.lngLat.lng));
+        } else { map3d.resize();sync3D(lat,lon,13); }
+      } else {
+        document.getElementById('map3d').style.display='none';document.getElementById('map').style.display='block';map.invalidateSize();
+      }
+    }
+    function toggleStreetView() {
+      isStreetView=!isStreetView;
+      document.getElementById('streetViewBtn').classList.toggle('active',isStreetView);
+      document.getElementById('streetview-pane').style.display=isStreetView?'block':'none';
+      updateStreetView(parseFloat(document.getElementById('lat').value)||18.415,parseFloat(document.getElementById('lon').value)||84.045);
+      setTimeout(()=>{map.invalidateSize();if(map3d)map3d.resize()},50);
+    }
+    function updateStreetView(lat,lon) {
+      if(isStreetView)document.getElementById('streetview-frame').src=`https://maps.google.com/maps?q=&layer=c&cbll=${lat},${lon}&cbp=11,0,0,0,0&output=svembed`;
+    }
+    function setPoint(lat,lon) {
+      lat=parseFloat(lat).toFixed(5);lon=parseFloat(lon).toFixed(5);
+      document.getElementById('lat').value=lat;document.getElementById('lon').value=lon;
+      marker.setLatLng([lat,lon]);sync3D(parseFloat(lat),parseFloat(lon));updateStreetView(parseFloat(lat),parseFloat(lon));
+    }
+    map.on('click',e=>setPoint(e.latlng.lat,e.latlng.lng));
+
+    function esc(value) {
+      const el=document.createElement('span');el.textContent=value??'';return el.innerHTML;
+    }
+    function fmt(rec) {
+      if(!rec)return{value:'Unknown',source:'Not queried'};
+      if(rec.status!=='found'||rec.value===null||rec.value===undefined)return{value:rec.status==='not_found_in_map_data'?'Not in map':'Unknown',source:rec.source||'Unknown source'};
+      const units=['count','zone','class','category','index'];
+      const unit=rec.unit&&!units.includes(rec.unit)&&!String(rec.value).endsWith(rec.unit)?` ${rec.unit}`:'';
+      return{value:`${rec.value}${unit}`,source:`${rec.source||''}${rec.dataset_date?' · '+rec.dataset_date:''}`};
+    }
+    const groups=[
+      {key:'development',title:'Development',sub:'development',features:[['census_district_pop','District population'],['census_growth_pct','Decadal growth'],['worldcover_builtup_pct','Built-up cover'],['worldpop_density_1km','Population density'],['building_count_500m','Mapped buildings']]},
+      {key:'amenities',title:'Amenities',sub:'amenities',features:[['dist_school_km','School'],['dist_hospital_km','Hospital'],['dist_bank_atm_km','Bank / ATM'],['dist_market_km','Market'],['dist_police_km','Police'],['dist_post_office_km','Post office']]},
+      {key:'connectivity',title:'Connectivity',sub:'connectivity',features:[['dist_nearest_nh_km','National highway'],['dist_nearest_sh_km','State highway'],['dist_nearest_major_road_km','Major road'],['drive_time_town_min','Drive to town'],['dist_railway_station_km','Railway'],['dist_bus_stand_km','Bus stand']]},
+      {key:'hazards',title:'Hazards & terrain',sub:'natural_hazards',features:[['seismic_zone','Seismic zone'],['cyclone_hazard','Cyclone hazard'],['jrc_max_extent_1km_pct','Flood history'],['elevation_m','Elevation'],['hand_m','Drainage height'],['cgwb_groundwater_category','Groundwater']]},
+      {key:'environment',title:'Environment',sub:'environment',features:[['dist_nuisance_km','Nuisance source'],['s2_ndvi_median','Vegetation NDVI'],['worldcover_tree_pct','Tree cover'],['dist_coast_km','Distance to coast'],['s2_ndbi_median','Built-index']]},
+      {key:'night',title:'Night lights',sub:'development_trend',features:[['viirs_radiance_500m','Radiance 500 m'],['viirs_trend_3yr_pct','Night-light trend']]}
+    ];
+    function renderReport(r) {
+      const out=document.getElementById('output');
+      if(!r.gate.passed) {
+        out.innerHTML=`<div class="result-card"><div class="result-hero"><div class="score-ring"><strong>—</strong></div><div><h2 class="place-name">Location rejected</h2><span class="badge red">Not eligible</span><div class="place-meta" style="margin-top:7px">${esc(r.gate.rejection_reason||'Location Gate did not pass.')}</div></div></div></div>`;
+        return;
+      }
+      const score=r.overall_score??0,circ=188.5,offset=circ-(score/100*circ);
+      const scoreColor=score>=75?'#137333':score>=50?'#b06000':'#b3261e';
+      const conf=r.confidence_label==='high'?'green':r.confidence_label==='medium'?'amber':'red';
+      let body='';
+      if(activeTab==='features') {
+        body=groups.map(group=>{
+          const sub=r.sub_scores?.[group.sub];const scoreText=sub?.score!=null?`${sub.score}/100`:'Not available';
+          const items=group.features.map(([key,label])=>{
+            const f=fmt(r.features?.[key]);
+            return `<div class="feature-item"><div class="feature-name">${esc(label)}</div><div class="feature-value">${esc(f.value)}</div><div class="feature-source" title="${esc(f.source)}">${esc(f.source)}</div></div>`;
+          }).join('');
+          return `<div class="feature-card"><div class="feature-card-head"><span>${esc(group.title)}</span><span>${esc(scoreText)}</span></div><div class="feature-grid">${items}</div></div>`;
+        }).join('');
+      } else if(activeTab==='insights') {
+        body=[
+          ['Pros',r.pros],['Cons',r.cons],['Unknown factors',r.unknowns]
+        ].map(([title,list])=>`<div class="insight-card"><h3>${esc(title)} (${list?.length||0})</h3><ul>${(list||[]).map(v=>`<li>${esc(typeof v==='string'?v:(v.reason||v.factor||'Unknown'))}</li>`).join('')||'<li>No items</li>'}</ul></div>`).join('');
+      } else {
+        body=`<div class="insight-card"><h3>Sources & audit</h3><ul>${(r.attributions||[]).map(v=>`<li>${esc(v)}</li>`).join('')}</ul><p class="feature-source">Engine ${esc(r.engine_version)} · Rules ${esc(r.rules_version)} · ${esc(r.report_id)}</p></div>`;
+      }
+      const place=r.gate.village_or_town||r.gate.district||'Evaluated location';
+      const location=[r.gate.district,r.gate.state].filter(Boolean).join(' · ');
+      out.innerHTML=`
+        <div class="result-card">
+          <div class="result-hero">
+            <div class="score-ring">
+              <svg width="78" height="78" viewBox="0 0 78 78"><circle cx="39" cy="39" r="30" fill="none" stroke="#e8eaed" stroke-width="7"/><circle cx="39" cy="39" r="30" fill="none" stroke="${scoreColor}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"/></svg>
+              <strong>${r.overall_score??'—'}</strong>
+            </div>
+            <div><h2 class="place-name">${esc(place)}</h2><div class="place-meta">${esc(location)}</div><div class="status-row"><span class="badge ${conf}">${esc(r.confidence_label)} · ${r.confidence_score}% confidence</span></div></div>
+          </div>
+          <div class="routing"><span class="routing-icon">✓</span><span>${esc(r.routing_recommendation)}</span></div>
+          <div class="result-actions"><span class="profile-label">${esc(r.profile)} profile</span><a class="pdf-link" href="/api/v1/area/${encodeURIComponent(r.report_id)}/pdf" target="_blank">Download PDF</a></div>
+        </div>
+        <div class="tabs"><button type="button" class="${activeTab==='features'?'active':''}" onclick="switchTab('features')">Features</button><button type="button" class="${activeTab==='insights'?'active':''}" onclick="switchTab('insights')">Insights</button><button type="button" class="${activeTab==='audit'?'active':''}" onclick="switchTab('audit')">Sources</button></div>
+        ${body}`;
+    }
+    function switchTab(tab){activeTab=tab;if(lastReport)renderReport(lastReport)}
+    async function runEval() {
+      const btn=document.getElementById('evalBtn'),out=document.getElementById('output');
+      const lat=parseFloat(document.getElementById('lat').value),lon=parseFloat(document.getElementById('lon').value);
+      if(!Number.isFinite(lat)||!Number.isFinite(lon)){alert('Enter valid latitude and longitude.');return}
+      btn.disabled=true;btn.textContent='Evaluating sources';
+      out.innerHTML=`<div class="loading-card"><span class="spinner"></span><span><strong>Building area report</strong><br><span class="feature-source">Collecting measured and sourced evidence</span></span></div>`;
+      try {
+        const response=await fetch('/api/v1/area/evaluate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lat,lon,profile:document.getElementById('profile').value,stated_district:document.getElementById('district').value.trim()||null})});
+        const report=await response.json();
+        if(!response.ok){out.innerHTML=`<div class="insight-card"><h3>Evaluation error</h3><p>${esc(report.detail||'Request failed')}</p></div>`;return}
+        lastReport=report;marker.setLatLng([report.lat,report.lon]);map.setView([report.lat,report.lon],report.gate.passed?12:6);
+        sync3D(report.lat,report.lon,report.gate.passed?13:6);updateStreetView(report.lat,report.lon);renderReport(report);
+      } catch(error) {
+        out.innerHTML=`<div class="insight-card"><h3>Evaluation error</h3><p>${esc(error.message||String(error))}</p></div>`;
+      } finally {btn.disabled=false;btn.textContent='Evaluate location'}
+    }
+  </script>
+</body>
+</html>

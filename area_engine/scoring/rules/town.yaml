@@ -1,0 +1,228 @@
+profile: town
+rules_version: "scoring 1.0"
+description: "Scoring thresholds and weights for urban / town locations."
+
+weights:
+  connectivity: 0.25
+  amenities: 0.25
+  development: 0.20
+  natural_hazards: 0.20
+  environment: 0.10
+
+checks:
+  # Connectivity
+  - id: highway_distance
+    group: connectivity
+    feature: dist_nearest_nh_km
+    label: "Nearest National Highway"
+    type: min_numeric
+    pro_max: 5.0
+    neutral_max: 15.0
+    pro_text: "National Highway ({detail}) is {value} km away (within 5 km)"
+    neutral_text: "National Highway ({detail}) is {value} km away"
+    con_text: "National Highway ({detail}) is {value} km away (over 15 km)"
+
+  - id: major_road_distance
+    group: connectivity
+    feature: dist_nearest_major_road_km
+    label: "Nearest major road"
+    type: min_numeric
+    pro_max: 1.5
+    neutral_max: 5.0
+    pro_text: "Major road ({detail}) within {value} km"
+    neutral_text: "Major road ({detail}) at {value} km"
+    con_text: "Nearest major road ({detail}) is {value} km away (over 5 km)"
+
+  - id: drive_time_town
+    group: connectivity
+    feature: drive_time_town_min
+    label: "Driving time to district HQ / town"
+    type: min_numeric
+    pro_max: 25.0
+    neutral_max: 60.0
+    pro_text: "Town / HQ within {value} min drive ({detail})"
+    neutral_text: "Town / HQ is {value} min drive ({detail})"
+    con_text: "Town / HQ is {value} min drive (over 60 min)"
+
+  - id: railway_distance
+    group: connectivity
+    feature: dist_railway_station_km
+    label: "Nearest railway station"
+    type: min_numeric
+    pro_max: 5.0
+    neutral_max: 12.0
+    pro_text: "Railway station ({detail}) within {value} km"
+    neutral_text: "Railway station ({detail}) at {value} km"
+    con_text: "Railway station is {value} km away (over 12 km)"
+
+  # Amenities
+  - id: school_distance
+    group: amenities
+    feature: dist_school_km
+    label: "Nearest school"
+    type: min_numeric
+    pro_max: 2.0
+    neutral_max: 5.0
+    pro_text: "School ({detail}) within {value} km"
+    neutral_text: "School ({detail}) at {value} km"
+    con_text: "Nearest school is {value} km away (over 5 km)"
+
+  - id: hospital_distance
+    group: amenities
+    feature: dist_hospital_km
+    label: "Nearest hospital / clinic"
+    type: min_numeric
+    pro_max: 3.0
+    neutral_max: 8.0
+    pro_text: "Healthcare ({detail}) within {value} km"
+    neutral_text: "Healthcare ({detail}) at {value} km"
+    con_text: "Nearest hospital/clinic is {value} km away (over 8 km)"
+
+  - id: bank_atm_distance
+    group: amenities
+    feature: dist_bank_atm_km
+    label: "Nearest bank / ATM"
+    type: min_numeric
+    pro_max: 2.0
+    neutral_max: 5.0
+    pro_text: "Bank / ATM ({detail}) within {value} km"
+    neutral_text: "Bank / ATM ({detail}) at {value} km"
+    con_text: "Nearest bank/ATM is {value} km away (over 5 km)"
+
+  - id: market_distance
+    group: amenities
+    feature: dist_market_km
+    label: "Nearest market"
+    type: min_numeric
+    pro_max: 2.5
+    neutral_max: 6.0
+    pro_text: "Market ({detail}) within {value} km"
+    neutral_text: "Market ({detail}) at {value} km"
+    con_text: "Nearest market is {value} km away (over 6 km)"
+
+  # Development
+  - id: builtup_cover
+    group: development
+    feature: worldcover_builtup_pct
+    label: "Built-up cover (500 m)"
+    type: max_numeric
+    pro_min: 25.0
+    neutral_min: 10.0
+    pro_text: "Strong urban built-up density ({value}% within 500 m)"
+    neutral_text: "Moderate built-up density ({value}% within 500 m)"
+    con_text: "Low built-up density ({value}% within 500 m)"
+
+  - id: building_density
+    group: development
+    feature: building_count_500m
+    label: "Mapped buildings (500 m)"
+    type: max_numeric
+    pro_min: 80.0
+    neutral_min: 20.0
+    pro_text: "Active settlement with {value} mapped buildings within 500 m"
+    neutral_text: "{value} mapped buildings within 500 m"
+    con_text: "Sparse mapped buildings ({value} within 500 m)"
+
+  - id: census_growth
+    group: development
+    feature: census_growth_pct
+    label: "District decadal population growth"
+    type: max_numeric
+    pro_min: 15.0
+    neutral_min: 5.0
+    pro_text: "Growing district population (+{value}% decadal Census growth)"
+    neutral_text: "Stable district population ({value}% decadal Census growth)"
+    con_text: "Slow or negative district population growth ({value}%)"
+
+  - id: worldpop_density
+    group: development
+    feature: worldpop_density_1km
+    label: "Gridded population density (1 km)"
+    type: max_numeric
+    pro_min: 1500.0
+    neutral_min: 400.0
+    pro_text: "High local population density ({value} people/km2 within 1 km)"
+    neutral_text: "Moderate local population density ({value} people/km2 within 1 km)"
+    con_text: "Low local population density ({value} people/km2 within 1 km)"
+
+  # Natural hazards
+  - id: jrc_flood_extent
+    group: natural_hazards
+    feature: jrc_max_extent_1km_pct
+    label: "Historical surface water extent (1 km)"
+    type: min_numeric
+    pro_max: 3.0
+    neutral_max: 12.0
+    pro_text: "Minimal historical surface water extent ({value}% in 1 km)"
+    neutral_text: "Moderate historical surface water nearby ({value}% in 1 km)"
+    con_text: "Significant historical surface water extent ({value}% in 1 km; flood-prone)"
+
+  - id: terrain_hand
+    group: natural_hazards
+    feature: hand_m
+    label: "Height Above Nearest Drainage (HAND)"
+    type: max_numeric
+    pro_min: 3.0
+    neutral_min: 1.0
+    pro_text: "Well-drained elevation ({value} m above local drainage)"
+    neutral_text: "Moderate drainage height ({value} m above local drainage)"
+    con_text: "Low-lying terrain ({value} m above local drainage; flood risk)"
+
+  - id: seismic_zone
+    group: natural_hazards
+    feature: seismic_zone
+    label: "BIS Seismic Zone"
+    type: categorical
+    pro_values: ["II"]
+    neutral_values: ["III"]
+    con_values: ["IV", "V"]
+    pro_text: "Low seismic risk (BIS Zone {value})"
+    neutral_text: "Moderate seismic risk (BIS Zone {value})"
+    con_text: "High seismic risk (BIS Zone {value})"
+
+  - id: cyclone_hazard
+    group: natural_hazards
+    feature: cyclone_hazard
+    label: "IMD Cyclone Hazard"
+    type: categorical
+    pro_values: ["Low"]
+    neutral_values: ["Moderate"]
+    con_values: ["High", "Very High"]
+    pro_text: "Low cyclone exposure ({value})"
+    neutral_text: "Moderate cyclone exposure ({value})"
+    con_text: "High cyclone exposure ({value})"
+
+  - id: groundwater_stress
+    group: natural_hazards
+    feature: cgwb_groundwater_category
+    label: "CGWB Groundwater Status"
+    type: categorical
+    pro_values: ["Safe"]
+    neutral_values: ["Semi-Critical"]
+    con_values: ["Critical", "Over-Exploited"]
+    pro_text: "Groundwater block classified as {value} (CGWB)"
+    neutral_text: "Groundwater block classified as {value} (CGWB)"
+    con_text: "Groundwater stress: block classified as {value} (CGWB)"
+
+  # Environment
+  - id: nuisance_proximity
+    group: environment
+    feature: dist_nuisance_km
+    label: "Distance to industrial/nuisance site"
+    type: max_numeric
+    pro_min: 1.0
+    neutral_min: 0.3
+    pro_text: "No industrial/nuisance site within {value} km"
+    neutral_text: "Industrial/utility feature at {value} km"
+    con_text: "Industrial/nuisance site close by ({value} km)"
+
+  - id: green_cover_ndvi
+    group: environment
+    feature: s2_ndvi_median
+    label: "Vegetation index (Sentinel-2 NDVI)"
+    type: max_numeric
+    pro_min: 0.25
+    neutral_min: 0.12
+    pro_text: "Healthy green cover (NDVI {value})"
+    neutral_text: "Moderate vegetation cover (NDVI {value})"
+    con_text: "Very low vegetation cover (NDVI {value})"
